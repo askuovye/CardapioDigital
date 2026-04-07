@@ -14,7 +14,7 @@
     "description": "Com sorvete de baunilha artesanal.",
     "price": 22.00,
     "category": "Sobremesa",
-    "image": "https://placehold.co/80x80/2a2a3a/a78bfa?text=🎂",
+    "image": "https://bakeandcakegourmet.com.br/uploads/site/receitas/petit-gateau-1-1pctvk69.jpg",
     "available": false
   },
   {
@@ -23,7 +23,7 @@
     "description": "Limão siciliano e hortelã fresca.",
     "price": 14.50,
     "category": "Bebida",
-    "image": "https://placehold.co/80x80/1a2a2a/3dffa0?text=🍹",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLGZhlOllxHsT9dYSAwXf0_hlvB0MAf8rArw&s",
     "available": true
   }
 ]

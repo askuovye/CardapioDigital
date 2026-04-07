@@ -1,6 +1,15 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, watch, onMounted } from "vue";
 import axios from "axios";
+
+const props = defineProps({
+  category: {
+    type: String,
+    default: "Todas",
+  },
+});
+
+const emit = defineEmits(["new-item"]);
 
 const items = ref([]);
 const loading = ref(true);
@@ -13,8 +22,11 @@ const categoryColors = {
 };
 
 async function fetchItems() {
+  loading.value = true;
+  error.value = null;
   try {
-    const res = await axios.get("http://localhost:3000/api/items");
+    const params = props.category !== "Todas" ? { category: props.category } : {};
+    const res = await axios.get("/api/items", { params });
     items.value = res.data;
   } catch (err) {
     error.value = err.message;
@@ -25,7 +37,7 @@ async function fetchItems() {
 
 async function deleteItem(id) {
   try {
-    await axios.delete(`http://localhost:3000/api/items/${id}`);
+    await axios.delete(`/api/items/${id}`);
     items.value = items.value.filter((item) => item.id !== id);
   } catch (err) {
     error.value = err.message;
@@ -40,6 +52,7 @@ function formatPrice(price) {
 }
 
 onMounted(fetchItems);
+watch(() => props.category, fetchItems);
 </script>
 
 <template>
@@ -47,47 +60,49 @@ onMounted(fetchItems);
     <p v-if="loading" class="status-msg">Carregando itens...</p>
     <p v-if="error" class="status-msg error">Erro: {{ error }}</p>
 
-    <article v-for="item in items" :key="item.id" class="menu-card">
-      <img :src="item.image" :alt="item.name" class="item-image" />
+    <template v-if="!loading">
+      <article v-for="item in items" :key="item.id" class="menu-card">
+        <img :src="item.image" :alt="item.name" class="item-image" />
 
-      <div class="item-body">
-        <div class="item-header">
-          <span
-            class="category-badge"
-            :style="{ color: categoryColors[item.category] || '#fff' }"
-          >
-            {{ item.category.toUpperCase() }}
-          </span>
-          <button
-            class="delete-btn"
-            @click="deleteItem(item.id)"
-            title="Remover item"
-          >
-          <i class="bi bi-trash-fill"></i>
-          </button>
+        <div class="item-body">
+          <div class="item-header">
+            <span
+              class="category-badge"
+              :style="{ color: categoryColors[item.category] || '#fff' }"
+            >
+              {{ item.category.toUpperCase() }}
+            </span>
+            <button
+              class="delete-btn"
+              @click="deleteItem(item.id)"
+              title="Remover item"
+            >
+              <i class="bi bi-trash-fill"></i>
+            </button>
+          </div>
+
+          <h3 class="item-name">{{ item.name }}</h3>
+          <p class="item-description">{{ item.description }}</p>
+
+          <div class="item-footer">
+            <span class="item-price">{{ formatPrice(item.price) }}</span>
+            <span
+              class="availability-badge"
+              :class="item.available ? 'available' : 'unavailable'"
+            >
+              {{ item.available ? "DISPONÍVEL" : "INDISPONÍVEL" }}
+            </span>
+          </div>
         </div>
+      </article>
 
-        <h3 class="item-name">{{ item.name }}</h3>
-        <p class="item-description">{{ item.description }}</p>
-
-        <div class="item-footer">
-          <span class="item-price">{{ formatPrice(item.price) }}</span>
-          <span
-            class="availability-badge"
-            :class="item.available ? 'available' : 'unavailable'"
-          >
-            {{ item.available ? "DISPONÍVEL" : "INDISPONÍVEL" }}
-          </span>
+      <article class="menu-card new-item-card" @click="emit('new-item')">
+        <div class="new-item-content">
+          <div class="plus-icon">+</div>
+          <span>Novo Item</span>
         </div>
-      </div>
-    </article>
-
-    <article class="menu-card new-item-card" @click="$emit('new-item')">
-      <div class="new-item-content">
-        <div class="plus-icon">+</div>
-        <span>Novo Item</span>
-      </div>
-    </article>
+      </article>
+    </template>
   </div>
 </template>
 
@@ -163,9 +178,7 @@ onMounted(fetchItems);
   border-radius: 6px;
   display: flex;
   align-items: center;
-  transition:
-    color 0.2s,
-    background 0.2s;
+  transition: color 0.2s, background 0.2s;
 }
 
 .delete-btn:hover {

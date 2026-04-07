@@ -14,5 +14,7 @@ import MenuList from '@/components/MenuList.vue';
 </template>
 
 <style>
-
+    section {
+        padding: 30px;
+    }
 </style>
