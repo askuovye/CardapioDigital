@@ -3,7 +3,7 @@
     "id": 1,
     "name": "Hambúrguer Artesanal",
     "description": "Carne 180g, queijo cheddar e bacon.",
-    "price": 34.90,
+    "price": 34.9,
     "category": "Lanche",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKRarKYWMYg_X7L3T07WgFIdoB1NiNAT6dZw&s",
     "available": true
@@ -12,7 +12,7 @@
     "id": 2,
     "name": "Petit Gâteau",
     "description": "Com sorvete de baunilha artesanal.",
-    "price": 22.00,
+    "price": 22,
     "category": "Sobremesa",
     "image": "https://bakeandcakegourmet.com.br/uploads/site/receitas/petit-gateau-1-1pctvk69.jpg",
     "available": false
@@ -21,9 +21,18 @@
     "id": 3,
     "name": "Soda Italiana",
     "description": "Limão siciliano e hortelã fresca.",
-    "price": 14.50,
+    "price": 14.5,
     "category": "Bebida",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLGZhlOllxHsT9dYSAwXf0_hlvB0MAf8rArw&s",
+    "available": true
+  },
+  {
+    "id": 4,
+    "name": "Coca-Cola",
+    "description": "coquinha gelada hmm",
+    "price": 5,
+    "category": "Bebida",
+    "image": "https://static.vecteezy.com/system/resources/previews/036/573/453/non_2x/a-can-of-coca-cola-drink-isolated-free-png.png",
     "available": true
   }
 ]

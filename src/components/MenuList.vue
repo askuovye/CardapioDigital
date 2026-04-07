@@ -1,35 +1,14 @@
 <script setup>
-import { ref, computed, onMounted } from "vue";
-import axios from "axios";
+import { ref } from "vue";
 import MenuItem from "@/components/MenuItem.vue";
+import { useMenuItems } from "@/composables/useMenuItems";
 
 const activeCategory = ref("Todas");
 const categories = ["Todas", "Lanche", "Bebida", "Sobremesa"];
-const allItems = ref([]);
-const loading = ref(true);
 
-const menuItemRef = ref(null);
+const emit = defineEmits(["new-item"]);
 
-async function fetchAllItems() {
-  try {
-    const res = await axios.get("/api/items");
-    allItems.value = res.data;
-  } catch (err) {
-    console.error("Failed to fetch items:", err);
-  } finally {
-    loading.value = false;
-  }
-}
-
-const totalItems = computed(() => allItems.value.length);
-
-const availableItems = computed(
-  () => allItems.value.filter((item) => item.available).length,
-);
-
-const totalPrice = computed(() =>
-  allItems.value.reduce((sum, item) => sum + item.price, 0),
-);
+const { totalItems, availableItems, totalPrice } = useMenuItems();
 
 function formatPrice(price) {
   return price.toLocaleString("pt-BR", {
@@ -41,8 +20,6 @@ function formatPrice(price) {
 function selectCategory(cat) {
   activeCategory.value = cat;
 }
-
-onMounted(fetchAllItems);
 </script>
 
 <template>
@@ -76,7 +53,7 @@ onMounted(fetchAllItems);
   </nav>
 
   <div>
-    <MenuItem :category="activeCategory" />
+    <MenuItem :category="activeCategory" @new-item="() => emit('new-item')" />
   </div>
 </template>
 

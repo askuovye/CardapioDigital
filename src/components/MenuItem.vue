@@ -1,6 +1,6 @@
 <script setup>
-import { ref, watch, onMounted } from "vue";
-import axios from "axios";
+import { computed } from "vue";
+import { useMenuItems } from "@/composables/useMenuItems";
 
 const props = defineProps({
   category: {
@@ -11,9 +11,7 @@ const props = defineProps({
 
 const emit = defineEmits(["new-item"]);
 
-const items = ref([]);
-const loading = ref(true);
-const error = ref(null);
+const { items, loading, error, deleteItem, itemsByCategory } = useMenuItems();
 
 const categoryColors = {
   Lanche: "#ff6b35",
@@ -21,28 +19,8 @@ const categoryColors = {
   Sobremesa: "#a78bfa",
 };
 
-async function fetchItems() {
-  loading.value = true;
-  error.value = null;
-  try {
-    const params = props.category !== "Todas" ? { category: props.category } : {};
-    const res = await axios.get("/api/items", { params });
-    items.value = res.data;
-  } catch (err) {
-    error.value = err.message;
-  } finally {
-    loading.value = false;
-  }
-}
-
-async function deleteItem(id) {
-  try {
-    await axios.delete(`/api/items/${id}`);
-    items.value = items.value.filter((item) => item.id !== id);
-  } catch (err) {
-    error.value = err.message;
-  }
-}
+// Filter items by selected category
+const filteredItems = computed(() => itemsByCategory(props.category));
 
 function formatPrice(price) {
   return price.toLocaleString("pt-BR", {
@@ -50,9 +28,6 @@ function formatPrice(price) {
     currency: "BRL",
   });
 }
-
-onMounted(fetchItems);
-watch(() => props.category, fetchItems);
 </script>
 
 <template>
@@ -61,7 +36,7 @@ watch(() => props.category, fetchItems);
     <p v-if="error" class="status-msg error">Erro: {{ error }}</p>
 
     <template v-if="!loading">
-      <article v-for="item in items" :key="item.id" class="menu-card">
+      <article v-for="item in filteredItems" :key="item.id" class="menu-card">
         <img :src="item.image" :alt="item.name" class="item-image" />
 
         <div class="item-body">
@@ -178,7 +153,9 @@ watch(() => props.category, fetchItems);
   border-radius: 6px;
   display: flex;
   align-items: center;
-  transition: color 0.2s, background 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
 }
 
 .delete-btn:hover {

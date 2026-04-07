@@ -1,20 +1,51 @@
 <script setup>
-import { ref } from 'vue';
-import HeaderMenu from '@/components/HeaderMenu.vue';
-import MenuList from '@/components/MenuList.vue';
+import { ref, onMounted } from "vue";
+import HeaderMenu from "@/components/HeaderMenu.vue";
+import MenuList from "@/components/MenuList.vue";
+import MenuForm from "@/components/MenuForm.vue";
+import { useMenuItems } from "@/composables/useMenuItems";
+
+const showForm = ref(false);
+const { fetchAllItems } = useMenuItems();
+
+function openForm() {
+  showForm.value = true;
+}
+
+function closeForm() {
+  showForm.value = false;
+}
+
+function handleFormSubmit() {
+  closeForm();
+}
+
+onMounted(() => {
+  fetchAllItems();
+});
 </script>
 
 <template>
-    <header>
-        <HeaderMenu />
-    </header>
-    <section>
-        <MenuList />
+  <header>
+    <HeaderMenu />
+  </header>
+  <div class="main-container">
+    <section class="menu-section">
+      <MenuList @new-item="openForm" />
     </section>
+    <MenuForm v-show="showForm" @close="closeForm" @submit="handleFormSubmit" />
+  </div>
 </template>
 
-<style>
-    section {
-        padding: 30px;
-    }
+<style scoped>
+.main-container {
+  display: flex;
+  flex: 1;
+}
+
+.menu-section {
+  padding: 30px;
+  flex: 1;
+  overflow-y: auto;
+}
 </style>
