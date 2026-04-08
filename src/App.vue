@@ -1,10 +1,28 @@
 <script setup>
-  import { ref } from 'vue';
-  import PainelPage from './pages/PainelPage.vue';
+import { ref } from "vue";
+import PainelPage from "./pages/PainelPage.vue";
+import MenuPage from "./pages/MenuPage.vue";
+import ConfigurationPage from "./pages/ConfigurationPage.vue";
+
+const currentPage = ref("painel");
+
+const pages = {
+  painel: PainelPage,
+  menu: MenuPage,
+  configuracoes: ConfigurationPage,
+};
+
+function handlePageChange(page) {
+  currentPage.value = page;
+}
 </script>
 
 <template>
-  <PainelPage />
+  <component
+    :is="pages[currentPage]"
+    @page-change="handlePageChange"
+    :current-page="currentPage"
+  />
 </template>
 
 <style>
