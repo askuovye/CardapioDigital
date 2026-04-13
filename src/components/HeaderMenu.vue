@@ -1,6 +1,4 @@
 <script setup>
-import { ref } from "vue";
-
 const props = defineProps({
   currentPage: String,
 });
@@ -39,7 +37,7 @@ function navigateTo(page) {
       <button>
         <i class="bi bi-cart-fill"></i>
       </button>
-      <button>
+      <button @click="navigateTo('register')">
         <i class="bi bi-person-circle"></i>
       </button>
     </div>

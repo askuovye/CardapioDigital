@@ -1,7 +1,10 @@
-import { createApp } from 'vue'
-import App from './App.vue'
-import './assets/reset.css' 
-import 'bootstrap'
-import 'bootstrap-icons/font/bootstrap-icons.css'
+import { createApp } from "vue";
+import App from "./App.vue";
+import { initializeApp } from "firebase/app";
+import { firebaseConfig } from "./firebase/config.js";
+import "./assets/reset.css";
+import "bootstrap";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
-createApp(App).mount('#app')
+initializeApp(firebaseConfig);
+createApp(App).mount("#app");
