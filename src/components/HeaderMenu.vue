@@ -1,13 +1,19 @@
 <script setup>
-import { computed } from "vue";
+import { computed, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { getAuth } from "firebase/auth";
+import { useAdmin } from "@/composables/useAdmin";
 
 const router = useRouter();
 const route = useRoute();
 const auth = getAuth();
+const { isAdmin, checkAdminStatus } = useAdmin();
 
 const isLoggedIn = computed(() => !!auth.currentUser);
+
+onMounted(async () => {
+  await checkAdminStatus();
+});
 
 function navigateTo(page) {
   router.push({ name: page });
@@ -32,6 +38,7 @@ function handleProfileClick() {
 
     <div>
       <button
+        v-if="isAdmin"
         :class="['button-nav', { active: isActive('painel') }]"
         @click="navigateTo('painel')"
       >
@@ -57,7 +64,13 @@ function handleProfileClick() {
       </button>
 
       <button
-        :class="['button-nav', { active: isActive('profile') || isActive('login') || isActive('register') }]"
+        :class="[
+          'button-nav',
+          {
+            active:
+              isActive('profile') || isActive('login') || isActive('register'),
+          },
+        ]"
         @click="handleProfileClick"
         :title="isLoggedIn ? 'Ver perfil' : 'Entrar / Registrar'"
       >

@@ -6,10 +6,17 @@ service cloud.firestore {
       allow read, write: if request.auth.uid == userId;
     }
     
-    // Allow anyone to read menu items
+    // Admin-only menu management
     match /menu-items/{document=**} {
+      // Anyone can read menu items
       allow read: if true;
-      allow write: if request.auth != null;
+      // Only admins can write (add/edit/delete)
+      allow write: if request.auth != null && request.auth.uid == 'L9r7NfW33XYFEkMCUtL3MEqrfrp2';
+    }
+    
+    // Painel data (admin only)
+    match /painel/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == 'L9r7NfW33XYFEkMCUtL3MEqrfrp2';
     }
   }
 }

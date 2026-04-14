@@ -23,4 +23,8 @@ function handlePageChange(page) {
   </section>
 </template>
 
-<style scoped></style>
+<style scoped>
+.main-container {
+  padding: 30px;
+}
+</style>

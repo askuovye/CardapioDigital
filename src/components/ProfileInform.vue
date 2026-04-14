@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted } from "vue";
-import { getAuth } from "firebase/auth";
+import { getAuth, signOut } from "firebase/auth";
 import { useRouter } from "vue-router";
 import { useUserProfile } from "@/composables/useUserProfile";
 
@@ -33,6 +33,18 @@ const memberYear = computed(() => {
   }
   return new Date().getFullYear();
 });
+
+const handleLogout = async () => {
+  const confirmed = confirm("Tem certeza que deseja fazer logout?");
+  if (confirmed) {
+    try {
+      await signOut(auth);
+      router.push({ name: "menu" });
+    } catch (error) {
+      console.error("Erro ao fazer logout:", error);
+    }
+  }
+};
 </script>
 
 <template>
@@ -78,6 +90,9 @@ const memberYear = computed(() => {
             @click.prevent="router.push({ name: 'configuracoes' })"
           >
             Editar Perfil <i class="bi bi-pencil-fill"></i>
+          </button>
+          <button class="btn-logout" @click="handleLogout">
+            Logout <i class="bi bi-box-arrow-right"></i>
           </button>
         </div>
       </div>
@@ -296,6 +311,34 @@ const memberYear = computed(() => {
 }
 
 .btn-edit:active {
+  transform: scale(0.97);
+}
+
+.btn-logout {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  padding: 13px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+
+.btn-logout:hover {
+  border-color: #e8671a;
+  background: rgba(232, 103, 26, 0.1);
+  color: #e8671a;
+}
+
+.btn-logout:active {
   transform: scale(0.97);
 }
 
