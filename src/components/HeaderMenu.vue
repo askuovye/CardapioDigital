@@ -1,45 +1,66 @@
 <script setup>
-import { ref } from "vue";
+import { computed } from "vue";
+import { useRouter, useRoute } from "vue-router";
+import { getAuth } from "firebase/auth";
 
-const props = defineProps({
-  currentPage: String,
-});
+const router = useRouter();
+const route = useRoute();
+const auth = getAuth();
 
-const emit = defineEmits(["page-change"]);
+const isLoggedIn = computed(() => !!auth.currentUser);
 
 function navigateTo(page) {
-  emit("page-change", page);
+  router.push({ name: page });
+}
+
+function isActive(pageName) {
+  return route.name === pageName;
+}
+
+function handleProfileClick() {
+  if (isLoggedIn.value) {
+    navigateTo("profile");
+  } else {
+    navigateTo("login");
+  }
 }
 </script>
 
 <template>
   <nav>
     <h1>Cardápio Digital</h1>
+
     <div>
       <button
-        :class="['button-nav', { active: currentPage === 'painel' }]"
+        :class="['button-nav', { active: isActive('painel') }]"
         @click="navigateTo('painel')"
       >
         Painel
       </button>
       <button
-        :class="['button-nav', { active: currentPage === 'menu' }]"
+        :class="['button-nav', { active: isActive('menu') }]"
         @click="navigateTo('menu')"
       >
         Menu
       </button>
       <button
-        :class="['button-nav', { active: currentPage === 'configuracoes' }]"
+        :class="['button-nav', { active: isActive('configuracoes') }]"
         @click="navigateTo('configuracoes')"
       >
         Configurações
       </button>
     </div>
+
     <div>
       <button>
         <i class="bi bi-cart-fill"></i>
       </button>
-      <button>
+
+      <button
+        :class="['button-nav', { active: isActive('profile') || isActive('login') || isActive('register') }]"
+        @click="handleProfileClick"
+        :title="isLoggedIn ? 'Ver perfil' : 'Entrar / Registrar'"
+      >
         <i class="bi bi-person-circle"></i>
       </button>
     </div>
@@ -80,11 +101,13 @@ nav {
     text-decoration: underline;
     text-underline-offset: 6px;
   }
+
   &:focus {
     text-decoration: underline;
     text-underline-offset: 6px;
     color: #ef6431;
   }
+
   &.active {
     text-decoration: underline;
     text-underline-offset: 6px;

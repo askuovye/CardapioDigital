@@ -9,10 +9,14 @@ defineProps({
   currentPage: String,
 });
 
+const emit = defineEmits(["page-change"]);
+
+function handlePageChange(page) {
+  emit("page-change", page);
+}
+
 const showForm = ref(false);
 const { fetchAllItems } = useMenuItems();
-
-const emit = defineEmits(["page-change"]);
 
 function openForm() {
   showForm.value = true;
@@ -24,10 +28,6 @@ function closeForm() {
 
 function handleFormSubmit() {
   closeForm();
-}
-
-function handlePageChange(page) {
-  emit("page-change", page);
 }
 
 onMounted(() => {

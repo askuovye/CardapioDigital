@@ -1,28 +1,18 @@
 <script setup>
+import { RouterView } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { ref } from "vue";
-import PainelPage from "./pages/PainelPage.vue";
-import MenuPage from "./pages/MenuPage.vue";
-import ConfigurationPage from "./pages/ConfigurationPage.vue";
 
-const currentPage = ref("painel");
-
-const pages = {
-  painel: PainelPage,
-  menu: MenuPage,
-  configuracoes: ConfigurationPage,
-};
+const route = useRoute();
+const router = useRouter();
 
 function handlePageChange(page) {
-  currentPage.value = page;
+  router.push({ name: page });
 }
 </script>
 
 <template>
-  <component
-    :is="pages[currentPage]"
-    @page-change="handlePageChange"
-    :current-page="currentPage"
-  />
+  <RouterView :current-page="route.name" @page-change="handlePageChange" />
 </template>
 
 <style>

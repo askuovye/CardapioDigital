@@ -1,0 +1,15 @@
+rules_version = '3';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow users to read and write their own user document
+    match /users/{userId} {
+      allow read, write: if request.auth.uid == userId;
+    }
+    
+    // Allow anyone to read menu items
+    match /menu-items/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}
