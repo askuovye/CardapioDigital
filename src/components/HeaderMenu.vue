@@ -37,7 +37,7 @@ function navigateTo(page) {
       <button>
         <i class="bi bi-cart-fill"></i>
       </button>
-      <button @click="navigateTo('register')">
+      <button :class="['button-nav', { active: currentPage === 'register' }]" @click="navigateTo('register')">
         <i class="bi bi-person-circle"></i>
       </button>
     </div>

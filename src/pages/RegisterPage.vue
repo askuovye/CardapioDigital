@@ -60,7 +60,20 @@ const emit = defineEmits(["page-change"]);
 .bg-base {
   position: fixed;
   inset: 0;
-  background: #1c1e15;
+
+  background:
+    linear-gradient(
+    270deg,
+      rgba(0, 0, 0, 0.1) 0%,
+      rgba(29, 26, 22, 0.45) 38%,
+      rgba(29, 26, 22, 1) 56%
+    ),
+    url("https://www.treehugger.com/thmb/x-UImWmoPfd5wuu764Vo1b96RJU=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-503022030-87565c35c48742c784e2728baecdc4ed.jpg");
+  filter: brightness(0.4) saturate(0.6);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
   z-index: 0;
 }
 

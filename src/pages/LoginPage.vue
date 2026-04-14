@@ -4,15 +4,20 @@ import LoginForm from "../components/LoginForm.vue";
 
 defineProps({ currentPage: String });
 const emit = defineEmits(["page-change"]);
+
+function handlePageChange(page) {
+  emit("page-change", page);
+}
 </script>
 
 <template>
-  <header>
-    <HeaderMenu :current-page="currentPage" @page-change="handlePageChange" />
-  </header>
   <div class="page-wrapper">
     <div class="bg-image"></div>
     <div class="bg-scrim"></div>
+
+    <header class="page-header">
+      <HeaderMenu :current-page="currentPage" @page-change="handlePageChange" />
+    </header>
 
     <div class="left-col">
       <div class="brand">
@@ -24,7 +29,7 @@ const emit = defineEmits(["page-change"]);
     </div>
 
     <div class="right-col">
-      <LoginForm @page-change="emit('page-change', $event)" />
+      <LoginForm @page-change="handlePageChange" />
       <p class="version-tag">ARTISANAL INTERFACE SYSTEM V1.0</p>
     </div>
 
@@ -44,9 +49,10 @@ const emit = defineEmits(["page-change"]);
   min-height: 100vh;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto 1fr auto;
   grid-template-areas:
-    "left right"
+    "header header"
+    "left   right"
     "footer footer";
   position: relative;
   overflow: hidden;
@@ -55,9 +61,20 @@ const emit = defineEmits(["page-change"]);
 .bg-image {
   position: fixed;
   inset: 0;
-  background-image: url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80");
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.1) 0%,
+      rgba(29, 26, 22, 0.45) 38%,
+      rgba(29, 26, 22, 1) 56%
+    ),
+    url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=80");
+
   background-size: cover;
-  background-position: center 30%;
+  background-position: center;
+  background-repeat: no-repeat;
+
   z-index: 0;
 }
 
@@ -73,7 +90,13 @@ const emit = defineEmits(["page-change"]);
   z-index: 1;
 }
 
-/* ── Left ────────────────────────── */
+.page-header {
+  grid-area: header;
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
 .left-col {
   grid-area: left;
   position: relative;
@@ -102,7 +125,6 @@ const emit = defineEmits(["page-change"]);
   max-width: 380px;
 }
 
-/* ── Right ───────────────────────── */
 .right-col {
   grid-area: right;
   position: relative;
@@ -111,7 +133,6 @@ const emit = defineEmits(["page-change"]);
   flex-direction: column;
   justify-content: center;
   padding: 60px 56px 40px;
-  gap: 0;
 }
 
 .version-tag {
@@ -123,7 +144,6 @@ const emit = defineEmits(["page-change"]);
   text-transform: uppercase;
 }
 
-/* ── Footer ──────────────────────── */
 .page-footer {
   grid-area: footer;
   position: relative;
