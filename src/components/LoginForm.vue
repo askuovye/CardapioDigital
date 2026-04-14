@@ -1,18 +1,18 @@
 <script setup>
 import { ref } from "vue";
+import { useRouter } from "vue-router";
 import {
   getAuth,
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
 } from "firebase/auth";
 
+const router = useRouter();
 const email = ref("");
 const password = ref("");
 const errorMsg = ref("");
 const successMsg = ref("");
 const loading = ref(false);
-
-const emit = defineEmits(["page-change"]);
 
 async function login() {
   errorMsg.value = "";
@@ -20,7 +20,7 @@ async function login() {
   loading.value = true;
   try {
     await signInWithEmailAndPassword(getAuth(), email.value, password.value);
-    emit("page-change", "painel");
+    router.push({ name: "painel" });
   } catch (error) {
     errorMsg.value = friendlyError(error.code);
   } finally {
@@ -114,7 +114,7 @@ function friendlyError(code) {
     <!-- Register link -->
     <p class="register-link">
       Novo na família editorial?&nbsp;
-      <a href="#" @click.prevent="emit('page-change', 'register')">
+      <a href="#" @click.prevent="router.push({ name: 'register' })">
         Junte-se à cozinha (Registre-se)
       </a>
     </p>

@@ -1,13 +1,6 @@
 <script setup>
 import HeaderMenu from "@/components/HeaderMenu.vue";
 import LoginForm from "../components/LoginForm.vue";
-
-defineProps({ currentPage: String });
-const emit = defineEmits(["page-change"]);
-
-function handlePageChange(page) {
-  emit("page-change", page);
-}
 </script>
 
 <template>
@@ -16,7 +9,7 @@ function handlePageChange(page) {
     <div class="bg-scrim"></div>
 
     <header class="page-header">
-      <HeaderMenu :current-page="currentPage" @page-change="handlePageChange" />
+      <HeaderMenu />
     </header>
 
     <div class="left-col">
@@ -29,7 +22,7 @@ function handlePageChange(page) {
     </div>
 
     <div class="right-col">
-      <LoginForm @page-change="handlePageChange" />
+      <LoginForm />
       <p class="version-tag">ARTISANAL INTERFACE SYSTEM V1.0</p>
     </div>
 

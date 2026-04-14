@@ -1,12 +1,15 @@
 <script setup>
-const props = defineProps({
-  currentPage: String,
-});
+import { useRouter, useRoute } from "vue-router";
 
-const emit = defineEmits(["page-change"]);
+const router = useRouter();
+const route = useRoute();
 
 function navigateTo(page) {
-  emit("page-change", page);
+  router.push({ name: page });
+}
+
+function isActive(pageName) {
+  return route.name === pageName;
 }
 </script>
 
@@ -15,19 +18,19 @@ function navigateTo(page) {
     <h1>Cardápio Digital</h1>
     <div>
       <button
-        :class="['button-nav', { active: currentPage === 'painel' }]"
+        :class="['button-nav', { active: isActive('painel') }]"
         @click="navigateTo('painel')"
       >
         Painel
       </button>
       <button
-        :class="['button-nav', { active: currentPage === 'menu' }]"
+        :class="['button-nav', { active: isActive('menu') }]"
         @click="navigateTo('menu')"
       >
         Menu
       </button>
       <button
-        :class="['button-nav', { active: currentPage === 'configuracoes' }]"
+        :class="['button-nav', { active: isActive('configuracoes') }]"
         @click="navigateTo('configuracoes')"
       >
         Configurações
@@ -37,7 +40,10 @@ function navigateTo(page) {
       <button>
         <i class="bi bi-cart-fill"></i>
       </button>
-      <button :class="['button-nav', { active: currentPage === 'register' }]" @click="navigateTo('register')">
+      <button
+        :class="['button-nav', { active: isActive('register') }]"
+        @click="navigateTo('register')"
+      >
         <i class="bi bi-person-circle"></i>
       </button>
     </div>

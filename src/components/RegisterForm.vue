@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from "vue";
+import { useRouter } from "vue-router";
 import {
   getAuth,
   createUserWithEmailAndPassword,
@@ -7,14 +8,13 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 
+const router = useRouter();
 const name = ref("");
 const email = ref("");
 const password = ref("");
 const confirmPassword = ref("");
 const errorMsg = ref("");
 const loading = ref(false);
-
-const emit = defineEmits(["page-change"]);
 
 const register = async () => {
   errorMsg.value = "";
@@ -30,7 +30,7 @@ const register = async () => {
       password.value,
     );
     console.log("Usuário registrado:", userCredential.user);
-    emit("page-change", "painel");
+    router.push({ name: "painel" });
   } catch (error) {
     errorMsg.value = friendlyError(error.code);
   } finally {
@@ -44,7 +44,7 @@ const signInWithGoogle = async () => {
   try {
     const provider = new GoogleAuthProvider();
     await signInWithPopup(getAuth(), provider);
-    emit("page-change", "painel");
+    router.push({ name: "painel" });
   } catch (error) {
     errorMsg.value = friendlyError(error.code);
   } finally {
@@ -158,7 +158,7 @@ function friendlyError(code) {
     </p>
     <p class="login-link">
       Já tem uma conta?
-      <a href="" @click.prevent="emit('page-change', 'login')">Faça login</a>
+      <a href="" @click.prevent="router.push({ name: 'login' })">Faça login</a>
     </p>
   </div>
 </template>

@@ -1,9 +1,6 @@
 <script setup>
 import HeaderMenu from "@/components/HeaderMenu.vue";
 import RegisterForm from "../components/RegisterForm.vue";
-
-defineProps({ currentPage: String });
-const emit = defineEmits(["page-change"]);
 </script>
 
 <template>
@@ -13,7 +10,7 @@ const emit = defineEmits(["page-change"]);
     <div class="bg-overlay"></div>
 
     <header class="page-header">
-      <header-menu :current-page="currentPage" @page-change="emit('page-change', $event)" />
+      <HeaderMenu />
     </header>
 
     <main class="page-main">
@@ -33,7 +30,7 @@ const emit = defineEmits(["page-change"]);
 
       <!-- Right: form -->
       <div class="right-col">
-        <RegisterForm @page-change="emit('page-change', $event)" />
+        <RegisterForm />
       </div>
     </main>
 
@@ -63,7 +60,7 @@ const emit = defineEmits(["page-change"]);
 
   background:
     linear-gradient(
-    270deg,
+      270deg,
       rgba(0, 0, 0, 0.1) 0%,
       rgba(29, 26, 22, 0.45) 38%,
       rgba(29, 26, 22, 1) 56%
@@ -81,8 +78,16 @@ const emit = defineEmits(["page-change"]);
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse at 70% 40%, rgba(232, 103, 26, 0.06) 0%, transparent 55%),
-    radial-gradient(ellipse at 20% 80%, rgba(60, 80, 30, 0.15) 0%, transparent 50%);
+    radial-gradient(
+      ellipse at 70% 40%,
+      rgba(232, 103, 26, 0.06) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 20% 80%,
+      rgba(60, 80, 30, 0.15) 0%,
+      transparent 50%
+    );
   z-index: 0;
 }
 

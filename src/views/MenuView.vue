@@ -5,12 +5,6 @@ import ItemsList from "@/components/ItemsList.vue";
 import DrinksList from "@/components/DrinksList.vue";
 import axios from "axios";
 
-defineProps({ currentPage: String });
-const emit = defineEmits(["page-change"]);
-function handlePageChange(page) {
-  emit("page-change", page);
-}
-
 const allItems = ref([]);
 const drinks = ref([]);
 const featured = ref(null);
@@ -54,7 +48,7 @@ onMounted(fetchItems);
 
 <template>
   <header>
-    <HeaderMenu :current-page="currentPage" @page-change="handlePageChange" />
+    <HeaderMenu />
   </header>
 
   <!-- HERO -->
