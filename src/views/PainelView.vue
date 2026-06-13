@@ -5,6 +5,16 @@ import MenuList from "@/components/MenuList.vue";
 import MenuForm from "@/components/MenuForm.vue";
 import { useMenuItems } from "@/composables/useMenuItems";
 
+defineProps({
+  currentPage: String,
+});
+
+const emit = defineEmits(["page-change"]);
+
+function handlePageChange(page) {
+  emit("page-change", page);
+}
+
 const showForm = ref(false);
 const { fetchAllItems } = useMenuItems();
 
@@ -27,7 +37,7 @@ onMounted(() => {
 
 <template>
   <header>
-    <HeaderMenu />
+    <HeaderMenu :current-page="currentPage" @page-change="handlePageChange" />
   </header>
   <div class="main-container">
     <section class="menu-section">
