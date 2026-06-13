@@ -1,10 +1,17 @@
 <script setup>
-import { ref, onMounted } from "vue";
-import axios from "axios";
+import { computed } from "vue";
+import { useMenuItems } from "@/composables/useMenuItems";
 
-const items = ref([]);
-const loading = ref(true);
-const error = ref(null);
+const props = defineProps({
+  category: {
+    type: String,
+    default: "Todas",
+  },
+});
+
+const emit = defineEmits(["new-item"]);
+
+const { items, loading, error, deleteItem, itemsByCategory } = useMenuItems();
 
 const categoryColors = {
   Lanche: "#ff6b35",
@@ -12,25 +19,8 @@ const categoryColors = {
   Sobremesa: "#a78bfa",
 };
 
-async function fetchItems() {
-  try {
-    const res = await axios.get("http://localhost:3000/api/items");
-    items.value = res.data;
-  } catch (err) {
-    error.value = err.message;
-  } finally {
-    loading.value = false;
-  }
-}
-
-async function deleteItem(id) {
-  try {
-    await axios.delete(`http://localhost:3000/api/items/${id}`);
-    items.value = items.value.filter((item) => item.id !== id);
-  } catch (err) {
-    error.value = err.message;
-  }
-}
+// Filter items by selected category
+const filteredItems = computed(() => itemsByCategory(props.category));
 
 function formatPrice(price) {
   return price.toLocaleString("pt-BR", {
@@ -38,8 +28,6 @@ function formatPrice(price) {
     currency: "BRL",
   });
 }
-
-onMounted(fetchItems);
 </script>
 
 <template>
@@ -47,47 +35,49 @@ onMounted(fetchItems);
     <p v-if="loading" class="status-msg">Carregando itens...</p>
     <p v-if="error" class="status-msg error">Erro: {{ error }}</p>
 
-    <article v-for="item in items" :key="item.id" class="menu-card">
-      <img :src="item.image" :alt="item.name" class="item-image" />
+    <template v-if="!loading">
+      <article v-for="item in filteredItems" :key="item.id" class="menu-card">
+        <img :src="item.image" :alt="item.name" class="item-image" />
 
-      <div class="item-body">
-        <div class="item-header">
-          <span
-            class="category-badge"
-            :style="{ color: categoryColors[item.category] || '#fff' }"
-          >
-            {{ item.category.toUpperCase() }}
-          </span>
-          <button
-            class="delete-btn"
-            @click="deleteItem(item.id)"
-            title="Remover item"
-          >
-          <i class="bi bi-trash-fill"></i>
-          </button>
+        <div class="item-body">
+          <div class="item-header">
+            <span
+              class="category-badge"
+              :style="{ color: categoryColors[item.category] || '#fff' }"
+            >
+              {{ item.category.toUpperCase() }}
+            </span>
+            <button
+              class="delete-btn"
+              @click="deleteItem(item.id)"
+              title="Remover item"
+            >
+              <i class="bi bi-trash-fill"></i>
+            </button>
+          </div>
+
+          <h3 class="item-name">{{ item.name }}</h3>
+          <p class="item-description">{{ item.description }}</p>
+
+          <div class="item-footer">
+            <span class="item-price">{{ formatPrice(item.price) }}</span>
+            <span
+              class="availability-badge"
+              :class="item.available ? 'available' : 'unavailable'"
+            >
+              {{ item.available ? "DISPONÍVEL" : "INDISPONÍVEL" }}
+            </span>
+          </div>
         </div>
+      </article>
 
-        <h3 class="item-name">{{ item.name }}</h3>
-        <p class="item-description">{{ item.description }}</p>
-
-        <div class="item-footer">
-          <span class="item-price">{{ formatPrice(item.price) }}</span>
-          <span
-            class="availability-badge"
-            :class="item.available ? 'available' : 'unavailable'"
-          >
-            {{ item.available ? "DISPONÍVEL" : "INDISPONÍVEL" }}
-          </span>
+      <article class="menu-card new-item-card" @click="emit('new-item')">
+        <div class="new-item-content">
+          <div class="plus-icon">+</div>
+          <span>Novo Item</span>
         </div>
-      </div>
-    </article>
-
-    <article class="menu-card new-item-card" @click="$emit('new-item')">
-      <div class="new-item-content">
-        <div class="plus-icon">+</div>
-        <span>Novo Item</span>
-      </div>
-    </article>
+      </article>
+    </template>
   </div>
 </template>
 
